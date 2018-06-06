@@ -51,3 +51,6 @@ If you would need a new external API endpoint three methods are mandatory:
   'type': '<the location type (e.g. recreational)>'
 }
 ```
+
+In order to use a `plug` all that needs to be done is to require it in the `adapter.rb` file (e.g. `require plugs/google`) and then be either passed as a `GET` param (e.g. `/search?address=xyz&provider=OSM`, or set as a default in the `.env` file (resp. in the specific `ENV` variable called `DEFAULT_PROVIDER`).  
+Even if there is a use case to try and find really every address/location by using multiple providers, a loop over all those providers (e.g. using something like `Threads` and `Mutex` or so) would be also possible in the `get_coordinates` method. Instead of firing one `GET` request to one provider, one could loop over all providers, fire a `GET` request, parse the response, add it to the locations and then, when all providers have been accessed, sort the `locations` array and remove possible duplicates.
